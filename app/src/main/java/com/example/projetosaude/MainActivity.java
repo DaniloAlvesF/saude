@@ -38,6 +38,8 @@ public class MainActivity extends AppCompatActivity {
         imgLogo = findViewById(R.id.imgLogo);
         btnIniciar = findViewById(R.id.btnIniciar);
 
+
+
         edtNome.setOnKeyListener(new View.OnKeyListener() {
             @Override
             public boolean onKey(View view, int i, KeyEvent keyEvent) {
@@ -62,10 +64,10 @@ public class MainActivity extends AppCompatActivity {
 
         // Armazenar os dados no SharedPreferences
         SharedPreferences sharedPreferences = getSharedPreferences("MeuApp", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString("nomeUsuario", nomeUsuario);
-        editor.putString("telefoneUsuario", telefoneUsuario);
-        editor.apply();
+        SharedPreferences.Editor editor = sharedPreferences.edit(); // Obtém um editor para modificar os SharedPreferences
+        editor.putString("nomeUsuario", nomeUsuario); // Salva o nome do usuário
+        editor.putString("telefoneUsuario", telefoneUsuario); // Salva o telefone do usuário
+        editor.apply(); // Aplica as alterações no SharedPreferences
 
         Intent intent = new Intent(this, faces.class);
         startActivity(intent);
